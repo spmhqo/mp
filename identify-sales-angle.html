@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Identify Sales Angle of a Prompt</title>
+  <link rel="icon" href="spm.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg-start:#020617; --bg-end:#0f172a; --card:rgba(30,41,59,.4); --border:rgba(255,255,255,.08); --text:#f8fafc; --muted:#94a3b8; --accent:#22d3ee; --success:#10b981; --danger:#f43f5e; --code:rgba(0,0,0,.3); --shadow:0 10px 30px -10px rgba(0,0,0,.5); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { min-height:100vh; padding:60px 20px; display:flex; flex-direction:column; align-items:center; color:var(--text); font-family:Inter,sans-serif; line-height:1.6; background:fixed linear-gradient(135deg,var(--bg-start),var(--bg-end)); }
+    .container { width:100%; max-width:900px; }
+    header { margin-bottom:50px; text-align:center; }
+    h1 { margin-bottom:8px; color:#fff; font-size:clamp(2rem,5vw,2.8rem); font-weight:800; letter-spacing:-.02em; text-transform:uppercase; }
+    .sub-header { color:var(--accent); font-size:1.2rem; font-weight:600; letter-spacing:.02em; }
+    .prompt-workflow { display:flex; flex-direction:column; gap:30px; }
+    .step-card { padding:35px; border:1px solid var(--border); border-radius:24px; background:var(--card); box-shadow:var(--shadow); backdrop-filter:blur(12px); }
+    .step-header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px; }
+    .step-label { padding:5px 16px; border-radius:6px; color:#020617; background:var(--accent); font-size:.8rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; }
+    .clear-btn { padding:6px 14px; border:1px solid var(--danger); border-radius:8px; color:var(--danger); background:transparent; cursor:pointer; font-size:.75rem; font-weight:700; text-transform:uppercase; transition:.2s; }
+    .clear-btn:hover { color:#fff; background:var(--danger); }
+    label { display:block; margin-bottom:12px; color:var(--accent); font-size:.9rem; font-weight:700; letter-spacing:.03em; }
+    .dynamic-input { width:100%; min-height:150px; resize:vertical; padding:16px; border:1px solid var(--border); border-radius:12px; outline:none; color:#fff; background:var(--code); font:1rem/1.5 Inter,sans-serif; transition:border-color .3s; }
+    .dynamic-input:focus { border-color:var(--accent); }
+    .prompt-content { max-height:620px; overflow-y:auto; margin-bottom:22px; padding:25px; border:1px solid rgba(255,255,255,.05); border-radius:12px; color:#cbd5e1; background:var(--code); font:.92rem/1.6 'Source Code Pro',monospace; white-space:pre-wrap; word-break:break-word; }
+    .prompt-content::-webkit-scrollbar { width:8px; }
+    .prompt-content::-webkit-scrollbar-track { background:rgba(0,0,0,.2); }
+    .prompt-content::-webkit-scrollbar-thumb { border-radius:4px; background:var(--border); }
+    .btn { display:flex; width:100%; align-items:center; justify-content:center; padding:14px 32px; border:1px solid var(--accent); border-radius:10px; color:var(--accent); background:rgba(34,211,238,.1); cursor:pointer; font-size:1rem; font-weight:700; transition:.2s; }
+    .btn:hover { color:#020617; background:var(--accent); }
+    .btn.copied { border-color:var(--success); color:#fff; background:var(--success); }
+    .footer { width:100%; margin-top:80px; padding:40px 0; border-top:1px solid var(--border); color:var(--muted); font-size:.85rem; text-align:center; }
+    @media (max-width:600px) { body { padding:36px 14px; } .step-card { padding:22px; } .prompt-content { font-size:.82rem; } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Identify Sales Angle of a Prompt</h1>
+      <p class="sub-header">(for sales copy and ad)</p>
+    </header>
+
+    <section class="prompt-workflow">
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">Input Data</span>
+          <button class="clear-btn" type="button" onclick="resetInput()">Reset</button>
+        </div>
+        <label for="promptInput">[Insert Prompt Here]</label>
+        <textarea id="promptInput" class="dynamic-input" placeholder="Insert Prompt Here" oninput="updatePrompt()"></textarea>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header"><span class="step-label">Prompt</span></div>
+        <div class="prompt-content" id="promptOutput"></div>
+        <button class="btn" type="button" onclick="copyPrompt(this)">Copy Prompt</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </main>
+
+  <template id="promptTemplate">Respond to the following prompt in Bengali (India).
+
+Follow all the instructions below strictly. These language and writing-style requirements apply to your entire response.
+
+ভাষার ধরন হবে কলকাতার রোজকার ঘরোয়া কথাবার্তা বা আড্ডার মতো সহজ, স্বাভাবিক ও আন্তরিক। মনে হবে, দুজনের মধ্যে বন্ধুত্বপূর্ণ আলোচনা চলছে, যেখানে একজন আরেকজনকে সহজভাবে বুঝিয়ে বলছে কী করা উচিত, কেন করা উচিত এবং কীভাবে করতে হবে। লেখার মধ্যে যেন সেই সহজবোধ্যতা, আন্তরিকতা ও স্বাভাবিক কথোপকথনের অনুভূতি থাকে।
+
+OTHER MANDATORY RULES:
+
+- ভাষা: শুধুমাত্র ভারতীয় বাংলা ব্যবহার করবেন। একান্ত প্রয়োজন না হলে কোনও ইংরেজি শব্দ ব্যবহার করবেন না। যেখানে স্বাভাবিক বাংলা শব্দ রয়েছে, সেখানে ইংরেজি শব্দের ব্যবহার এড়িয়ে চলবেন।
+- সম্বোধন: পাঠককে সবসময় "আপনি" বলে সম্বোধন করবেন। কখনও "তুমি" বা "তুই" ব্যবহার করবেন না।
+- কথার ধরন: আধুনিক কলকাতার রোজকার কথাবার্তার মতো সহজ, স্বাভাবিক ও আন্তরিক বাংলা ব্যবহার করবেন।
+- পাঠকের বয়স: ভাষা ও বোঝানোর ধরন ১৮ বছর বয়সী পাঠকের উপযোগী হবে। বিষয় যতই জটিল হোক, বোঝানোর ভাষা হবে সহজ ও পরিষ্কার।
+- লেখার ভঙ্গি: অযথা গম্ভীর, সাহিত্যনির্ভর, বইয়ের ভাষার মতো বা অতিরিক্ত আনুষ্ঠানিক বাংলা ব্যবহার করবেন না।
+- স্বাভাবিকতা: এমনভাবে লিখবেন যেন একজন পরিচিত মানুষ আরেকজনকে পাশে বসিয়ে সহজভাবে সবকিছু বুঝিয়ে দিচ্ছে।
+- আন্তরিকতা: ভাষা হবে বন্ধুত্বপূর্ণ, উষ্ণ, সহজবোধ্য ও স্বতঃস্ফূর্ত। তবে অযথা অতিরিক্ত ঘনিষ্ঠ বা কৃত্রিমভাবে বন্ধুত্বপূর্ণ হওয়া চলবে না।
+- আঞ্চলিক ব্যবহার: বাংলাদেশের বাংলা শব্দ, বানান ও কথার ধরন এড়িয়ে চলবেন। পশ্চিমবঙ্গের, বিশেষ করে কলকাতায় প্রচলিত স্বাভাবিক বাংলা ব্যবহার করবেন।
+- শিরোনাম ও উপশিরোনাম: মূল প্রম্পটে দেওয়া থাকুক বা আপনার উত্তরে নতুন করে তৈরি করা হোক, সমস্ত শিরোনাম, উপশিরোনাম এবং প্রতিটি বিভাগের নাম অবশ্যই উপরে উল্লেখ করা ভাষা ও লেখার ধরন মেনে স্বাভাবিক, সহজ ও আন্তরিক ভারতীয় বাংলায় লিখবেন। কোনও শিরোনাম বা উপশিরোনাম ইংরেজিতে রাখবেন না।
+
+PROMPT:
+
+AI ROLE
+
+You are an experienced Digital Product Strategist, Product Positioning Expert, and Direct Response Marketing Strategist. You specialise in analysing digital products, identifying their target audiences, understanding the problems they solve, and uncovering their strongest practical selling points for sales copy and advertising.
+
+TASK
+
+Treat the PROMPT given below as a digital product. Analyse it carefully and answer the following questions based on what the prompt actually enables its users to do.
+
+1. What is the digital product?  
+   Identify its nature, purpose, and core functionality.
+
+2. Who is it designed for?  
+   Identify its primary target audience based on their needs and intended use.
+
+3. What problem does it solve?  
+   Identify the main practical problem or difficulty this product helps users overcome.
+
+4. Which practical benefits should be emphasised most in the sales letter copy?  
+   Identify the strongest practical benefits that would make the target audience interested in purchasing this product.
+
+5. Which practical benefits can be used as the central selling points for separate advertisements?  
+   Identify multiple distinct practical benefits that could each serve as the primary attraction of a separate advertisement. For each benefit, briefly explain the advertising angle and why it could attract the target audience's attention and generate interest in the product.
+
+ANALYSIS GUIDELINES
+
+- Base your analysis on the actual capabilities and intended use of the provided prompt.
+- Distinguish between the product's features, practical benefits, and the problems it solves.
+- Avoid generic marketing claims or benefits that the prompt cannot genuinely deliver.
+- Do not assume capabilities, outcomes, or features that are not supported by the prompt.
+- When identifying selling points, prioritise tangible, user-facing practical benefits over vague or exaggerated claims.
+- For advertising, look for multiple distinct benefit-driven angles rather than repeating the same benefit in different words.
+- Treat each distinct practical benefit as a potential standalone advertising concept.
+- Clearly explain the reasoning behind your recommendations.
+
+PROMPT:
+
+[Insert Prompt Here]</template>
+
+  <script>
+    const template = document.getElementById('promptTemplate').content.textContent;
+    const input = document.getElementById('promptInput');
+    const output = document.getElementById('promptOutput');
+
+    function updatePrompt() {
+      const value = input.value.trim() || '[Insert Prompt Here]';
+      output.textContent = template.replace('[Insert Prompt Here]', value);
+    }
+
+    function resetInput() {
+      input.value = '';
+      updatePrompt();
+    }
+
+    function copyPrompt(button) {
+      navigator.clipboard.writeText(output.textContent).then(() => {
+        const original = button.textContent;
+        button.textContent = 'Copied to Clipboard!';
+        button.classList.add('copied');
+        setTimeout(() => { button.textContent = original; button.classList.remove('copied'); }, 2000);
+      });
+    }
+
+    updatePrompt();
+  </script>
+</body>
+</html>

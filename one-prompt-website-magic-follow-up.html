@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ONE-PROMPT WEBSITE MAGIC™ 5.8</title>
+  <link rel="icon" href="spm.ico">
+  <style>
+    :root { --bg-start:#020617; --bg-end:#0f172a; --card:rgba(30,41,59,.58); --border:rgba(255,255,255,.1); --text:#f8fafc; --muted:#94a3b8; --accent:#22d3ee; --success:#10b981; --danger:#fb7185; --code:rgba(0,0,0,.32); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { min-height:100vh; padding:60px 20px 40px; color:var(--text); background:fixed linear-gradient(135deg,var(--bg-start),var(--bg-end)); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.6; }
+    .container { width:min(100%,950px); margin:auto; }
+    header { margin-bottom:28px; text-align:center; }
+    h1 { margin-bottom:8px; color:#fff; font-size:clamp(2rem,5vw,3rem); font-weight:800; letter-spacing:-.03em; }
+    .sub-header { color:var(--accent); font-size:clamp(1rem,2.5vw,1.2rem); font-weight:600; }
+    .note { margin:0 auto 30px; padding:18px 22px; border:1px solid rgba(34,211,238,.35); border-radius:14px; background:rgba(34,211,238,.08); color:#cffafe; text-align:center; }
+    .workflow { display:grid; gap:30px; }
+    .step-card { padding:clamp(20px,5vw,35px); border:1px solid var(--border); border-radius:24px; background:var(--card); box-shadow:0 10px 30px -10px rgba(0,0,0,.55); backdrop-filter:blur(12px); }
+    .step-header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px; }
+    .step-label { padding:5px 16px; border-radius:6px; background:var(--accent); color:#020617; font-size:.8rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; }
+    label { display:block; margin-bottom:12px; color:var(--accent); font-size:.9rem; font-weight:700; letter-spacing:.03em; }
+    textarea { width:100%; min-height:150px; padding:16px; border:1px solid var(--border); border-radius:12px; outline:none; resize:vertical; background:var(--code); color:#fff; font:1rem/1.5 inherit; transition:border-color .2s; }
+    textarea:focus { border-color:var(--accent); }
+    .prompt-content { max-height:70vh; overflow:auto; padding:25px; border:1px solid rgba(255,255,255,.06); border-radius:12px; background:var(--code); color:#cbd5e1; font-family:"Cascadia Code","SFMono-Regular",Consolas,monospace; font-size:.9rem; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .prompt-content::-webkit-scrollbar { width:8px; }
+    .prompt-content::-webkit-scrollbar-thumb { border-radius:8px; background:var(--border); }
+    button { font:700 .9rem/1.2 inherit; cursor:pointer; transition:.2s ease; }
+    .reset-btn { padding:7px 14px; border:1px solid var(--danger); border-radius:8px; background:transparent; color:var(--danger); }
+    .reset-btn:hover, .reset-btn:focus-visible { background:var(--danger); color:#fff; outline:none; }
+    .copy-btn { display:flex; align-items:center; justify-content:center; width:100%; margin-top:22px; padding:14px 24px; border:1px solid var(--accent); border-radius:10px; background:rgba(34,211,238,.1); color:var(--accent); }
+    .copy-btn:hover, .copy-btn:focus-visible { background:var(--accent); color:#020617; outline:none; }
+    .copy-btn.copied { border-color:var(--success); background:var(--success); color:white; }
+    footer { width:100%; margin-top:70px; padding-top:35px; border-top:1px solid var(--border); color:var(--muted); font-size:.85rem; text-align:center; }
+    @media (max-width:600px) { body { padding:35px 14px 25px; } .prompt-content { padding:18px; font-size:.82rem; } .step-card { border-radius:18px; } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>ONE-PROMPT WEBSITE MAGIC™ 5.8</h1>
+      <p class="sub-header">(follow-up)</p>
+    </header>
+
+    <p class="note">ব্যবহারের পরামর্শ: Prompt#1-র সঙ্গে spm-qr.png ইমেজটা আপলোড করতে হবে। Prompt#3-র সঙ্গে edit-my-website.png আপলোড করতে হবে।</p>
+
+    <div class="workflow">
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-label">Input Data 1</span>
+          <button class="reset-btn" id="resetButton" type="button">Reset</button>
+        </div>
+        <label for="salesCopy">[Insert Sales Copy Here]</label>
+        <textarea id="salesCopy" placeholder="Type or paste the sales copy here..."></textarea>
+      </section>
+
+      <section class="step-card">
+        <div class="step-header"><span class="step-label">Prompt #1</span></div>
+        <pre class="prompt-content" id="prompt1">I want to create a sales page with the following copy.
+
+IMPORTANT INSTRUCTION (MANDATORY)
+
+Add a polished, responsive “Secure payment instructions” section to the sales page.
+
+Use this exact copy:
+
+- Eyebrow: Secure payment instructions
+- Heading: Scan, pay, then send your details.
+- Main text: Scan the QR code below from your mobile phone to make the ₹[Price Amount] payment. After payment, send your full name by WhatsApp to +91 93391 26139.
+- Note: Please complete payment before sending your name. Your access details will be handled by the vendor.
+
+Use the provided QR-code image file `spm-qr.png`, which is 327 × 371 px.
+
+Design requirements:
+
+- Use a calm light teal/aqua payment card with a subtle border, rounded corners, and generous padding.
+- On desktop, show the payment copy on the left and the QR image on the right.
+- Display the QR image at its natural proportions, with a maximum width of 327 px and maximum height of 371 px.
+- Use `object-fit: contain`; never crop, stretch, or distort the QR code.
+- Center the QR image within its column.
+- On mobile, stack the copy above the QR image while maintaining readable spacing.
+- Keep the page self-contained and ensure `spm-qr.png` remains in the same folder as the HTML file.
+
+COPY
+
+[Insert Sales Copy Here]</pre>
+        <button class="copy-btn" type="button" data-copy="prompt1">Copy Prompt #1</button>
+      </section>
+
+      <section class="step-card">
+        <div class="step-header"><span class="step-label">Prompt #2</span></div>
+        <pre class="prompt-content" id="prompt2">Is this an editable version?</pre>
+        <button class="copy-btn" type="button" data-copy="prompt2">Copy Prompt #2</button>
+      </section>
+
+      <section class="step-card">
+        <div class="step-header"><span class="step-label">Prompt #3</span></div>
+        <pre class="prompt-content" id="prompt3">Give me editable version with the button as uploaded</pre>
+        <button class="copy-btn" type="button" data-copy="prompt3">Copy Prompt #3</button>
+      </section>
+    </div>
+
+    <footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+  </main>
+
+  <script>
+    const salesCopy = document.getElementById('salesCopy');
+    const prompt1 = document.getElementById('prompt1');
+    const prompt1Template = prompt1.textContent;
+
+    function updatePrompts() {
+      const copy = salesCopy.value.trim() || '[Insert Sales Copy Here]';
+      prompt1.textContent = prompt1Template.replace('[Insert Sales Copy Here]', copy);
+    }
+
+    document.getElementById('resetButton').addEventListener('click', () => {
+      salesCopy.value = '';
+      updatePrompts();
+    });
+
+    salesCopy.addEventListener('input', updatePrompts);
+
+    document.querySelectorAll('[data-copy]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const original = button.textContent;
+        const text = document.getElementById(button.dataset.copy).textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          button.textContent = 'Copied to Clipboard!';
+          button.classList.add('copied');
+        } catch {
+          button.textContent = 'Copy the prompt text manually';
+        }
+        setTimeout(() => {
+          button.textContent = original;
+          button.classList.remove('copied');
+        }, 2200);
+      });
+    });
+  </script>
+</body>
+</html>
