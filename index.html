@@ -1,1 +1,574 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work Flow</title>
+  <link rel="icon" href="spm.ico">
+  <style>
+    :root {
+      /* Couleurs aléatoires 185 Color Palette */
+      --deep-forest: #26483c;
+      --vivid-orchid: #fa72dc;
+      --corporate-blue: #3582be;
+      --champagne-lime: #d2da7e;
+      --sage-teal: #5d8d7f;
+
+      /* Derived Corporate & Glossy Surface Tokens */
+      --bg-canvas: #eef3f1;
+      --card-surface: rgba(255, 255, 255, 0.96);
+      --prompt-surface: #f5f8f7;
+      --text-primary: #172b24;
+      --text-secondary: #425c53;
+      --border-subtle: rgba(38, 72, 60, 0.14);
+      --gloss-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      --card-shadow: 0 12px 30px -8px rgba(38, 72, 60, 0.14), 0 4px 10px -2px rgba(38, 72, 60, 0.06);
+      --card-shadow-hover: 0 20px 38px -10px rgba(38, 72, 60, 0.22), 0 6px 14px -3px rgba(53, 130, 190, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(93, 141, 127, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(53, 130, 190, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(210, 218, 126, 0.14) 0%, transparent 50%);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Glossy Corporate Header */
+    header {
+      position: relative;
+      background: linear-gradient(135deg, #1b352c 0%, var(--deep-forest) 48%, #2e594a 100%);
+      color: #ffffff;
+      padding: 2.75rem 1.25rem 2.35rem;
+      text-align: center;
+      overflow: hidden;
+      border-bottom: 3px solid var(--champagne-lime);
+      box-shadow: 0 10px 28px rgba(38, 72, 60, 0.28);
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 52%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 100%);
+      pointer-events: none;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      right: -90px;
+      top: -160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(250, 114, 220, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    header h1 {
+      position: relative;
+      z-index: 1;
+      font-size: 2.45rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Glossy Section Navigation Bar */
+    .nav-wrapper {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.9rem 1.25rem;
+      box-shadow: 0 6px 20px rgba(38, 72, 60, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .nav-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--deep-forest);
+      letter-spacing: 0.08em;
+      margin-right: 0.35rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-label::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--vivid-orchid);
+      box-shadow: 0 0 8px var(--vivid-orchid);
+    }
+
+    .nav-btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.48rem 1rem;
+      border-radius: 999px;
+      color: var(--deep-forest);
+      background: linear-gradient(180deg, #ffffff 0%, #eef4f1 100%);
+      border: 1px solid rgba(93, 141, 127, 0.35);
+      box-shadow: 0 2px 6px rgba(38, 72, 60, 0.07), var(--gloss-highlight);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-btn:hover {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--corporate-blue) 0%, #266596 100%);
+      border-color: var(--corporate-blue);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(53, 130, 190, 0.32), var(--gloss-highlight);
+    }
+
+    /* Main Content Container */
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 2.5rem auto;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      flex: 1;
+    }
+
+    /* Glossy Corporate Section Card */
+    .section-box {
+      position: relative;
+      background: var(--card-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--card-shadow), var(--gloss-highlight);
+      scroll-margin-top: 95px;
+      overflow: hidden;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .section-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--deep-forest) 0%, var(--sage-teal) 45%, var(--corporate-blue) 80%, var(--vivid-orchid) 100%);
+    }
+
+    .section-box:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--card-shadow-hover), var(--gloss-highlight);
+      border-color: rgba(53, 130, 190, 0.35);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid rgba(93, 141, 127, 0.22);
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--deep-forest);
+      letter-spacing: -0.01em;
+    }
+
+    /* Prompt Box */
+    .prompt-box {
+      background: linear-gradient(180deg, #fafcfb 0%, var(--prompt-surface) 100%);
+      border: 1px solid rgba(93, 141, 127, 0.28);
+      border-left: 4px solid var(--sage-teal);
+      border-radius: 10px;
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.35rem;
+      box-shadow: inset 0 1px 3px rgba(38, 72, 60, 0.04);
+    }
+
+    .prompt-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .prompt-box-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--sage-teal);
+      letter-spacing: 0.08em;
+    }
+
+    .copy-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #e9f0ed 100%);
+      color: var(--deep-forest);
+      border: 1px solid rgba(38, 72, 60, 0.22);
+      border-radius: 6px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(38, 72, 60, 0.06), var(--gloss-highlight);
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: linear-gradient(135deg, var(--deep-forest) 0%, var(--sage-teal) 100%);
+      color: #ffffff;
+      border-color: var(--deep-forest);
+    }
+
+    .prompt-content {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.96rem;
+      white-space: pre-wrap;
+      color: var(--text-primary);
+      background: transparent;
+      border: none;
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* Tool Action Bar */
+    .tool-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      background: linear-gradient(135deg, rgba(38, 72, 60, 0.05) 0%, rgba(53, 130, 190, 0.07) 100%);
+      border: 1px solid rgba(53, 130, 190, 0.22);
+      border-radius: 10px;
+      padding: 0.9rem 1.2rem;
+    }
+
+    .tool-info {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tool-info strong {
+      color: var(--deep-forest);
+      font-weight: 700;
+    }
+
+    .tool-info code {
+      background-color: #ffffff;
+      border: 1px solid rgba(93, 141, 127, 0.3);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--corporate-blue);
+      box-shadow: 0 1px 2px rgba(38, 72, 60, 0.05);
+    }
+
+    /* Glossy Corporate CTA Button */
+    .open-link-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: linear-gradient(180deg, #4393d1 0%, var(--corporate-blue) 52%, #286a9e 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 0.62rem 1.35rem;
+      border-radius: 8px;
+      border: 1px solid #256394;
+      box-shadow: 0 4px 12px rgba(53, 130, 190, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: all 0.22s ease;
+    }
+
+    .open-link-btn:hover {
+      background: linear-gradient(180deg, #4ea0df 0%, #3582be 50%, #235e8c 100%);
+      box-shadow: 0 6px 18px rgba(53, 130, 190, 0.45), 0 0 0 2px rgba(250, 114, 220, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .open-link-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Glossy Corporate Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 3rem;
+      background: linear-gradient(135deg, #1b352c 0%, var(--deep-forest) 100%);
+      color: #e2ebe8;
+      font-size: 0.9rem;
+      border-top: 3px solid var(--champagne-lime);
+      box-shadow: 0 -6px 20px rgba(38, 72, 60, 0.14);
+    }
+
+    @media (max-width: 640px) {
+      header h1 {
+        font-size: 1.9rem;
+      }
+      .nav-container {
+        justify-content: flex-start;
+      }
+      .nav-label {
+        width: 100%;
+        margin-bottom: 0.2rem;
+      }
+      .section-box {
+        padding: 1.35rem;
+      }
+      .tool-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .open-link-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Work Flow</h1>
+  </header>
+
+  <nav class="nav-wrapper" aria-label="Section Navigation">
+    <div class="nav-container">
+      <span class="nav-label">Sections:</span>
+      <a href="#section-rebrand" class="nav-btn">Rebrand</a>
+      <a href="#section-user-guide" class="nav-btn">Create User Guide</a>
+      <a href="#section-basic-mockup" class="nav-btn">Create Basic Mockup</a>
+      <a href="#section-sales-angle" class="nav-btn">Identify Sales Angle of the Prompt</a>
+      <a href="#section-sales-copy" class="nav-btn">Create Sales Copy</a>
+      <a href="#section-sales-page-html" class="nav-btn">Create Sales Page HTML</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Section 1 -->
+    <section id="section-rebrand" class="section-box">
+      <div class="section-header">
+        <h2>Step#1: Rebrand</h2>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-box-header">
+          <span class="prompt-box-title">Prompt</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <pre class="prompt-content">Task#1: Name &amp; Tagline
+Task#2: Complete Version in English</pre>
+      </div>
+
+      <div class="tool-bar">
+        <div class="tool-info">
+          <strong>Tool:</strong> <code>rebrand_a_plr_prompt.html</code>
+        </div>
+        <a href="rebrand_a_plr_prompt.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+      </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section id="section-user-guide" class="section-box">
+      <div class="section-header">
+        <h2>Step#2: Create User Guide</h2>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-box-header">
+          <span class="prompt-box-title">Prompt</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <pre class="prompt-content">Task#1: User Guide Copy
+Task#2: Google Doc's Format</pre>
+      </div>
+
+      <div class="tool-bar">
+        <div class="tool-info">
+          <strong>Tool:</strong> <code>quick-start-guide-genie.html</code>
+        </div>
+        <a href="quick-start-guide-genie.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+      </div>
+    </section>
+
+    <!-- Section 3 -->
+    <section id="section-basic-mockup" class="section-box">
+      <div class="section-header">
+        <h2>Step#3: Create Basic Mockup</h2>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-box-header">
+          <span class="prompt-box-title">Prompt</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <pre class="prompt-content">Task: Generate Mockup Image</pre>
+      </div>
+
+      <div class="tool-bar">
+        <div class="tool-info">
+          <strong>Tool:</strong> <code>chatgpt-screenshot.html</code>
+        </div>
+        <a href="chatgpt-screenshot.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+      </div>
+    </section>
+
+    <!-- Section 4 -->
+    <section id="section-sales-angle" class="section-box">
+      <div class="section-header">
+        <h2>Step#4: Identify Sales Angle of the Prompt</h2>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-box-header">
+          <span class="prompt-box-title">Prompt</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <pre class="prompt-content">Task#1: Generate product details</pre>
+      </div>
+
+      <div class="tool-bar">
+        <div class="tool-info">
+          <strong>Tool:</strong> <code>identify-sales-angle.html</code>
+        </div>
+        <a href="identify-sales-angle.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+      </div>
+    </section>
+
+    <!-- Section 5 -->
+    <section id="section-sales-copy" class="section-box">
+      <div class="section-header">
+        <h2>Step#5: Create Sales Copy</h2>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-box-header">
+          <span class="prompt-box-title">Prompt</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <pre class="prompt-content">Task#1: Generate Copy
+Rask#2: Review, Rate, Upgrade</pre>
+      </div>
+
+      <div class="tool-bar">
+        <div class="tool-info">
+          <strong>Tool:</strong> <code>write-copy.html</code>
+        </div>
+        <a href="write-copy.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+      </div>
+    </section>
+
+    <!-- Section 6 -->
+    <section id="section-sales-page-html" class="section-box">
+      <div class="section-header">
+        <h2>Step#6: Create Sales Page HTML</h2>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-box-header">
+          <span class="prompt-box-title">Prompt</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <pre class="prompt-content">Task#1: Paste -&gt; one-prompt-website-magic.html
+Task#2: Provide Sales Copy + qr code image
+Task#3: Test in Mobile</pre>
+      </div>
+
+      <div class="tool-bar">
+        <div class="tool-info">
+          <strong>Tool:</strong> <code>one-prompt-website-magic-follow-up.html</code>
+        </div>
+        <a href="one-prompt-website-magic-follow-up.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.
+  </footer>
+
+  <script>
+    function copyPrompt(button) {
+      const promptBox = button.closest('.prompt-box');
+      const promptText = promptBox.querySelector('.prompt-content').textContent;
+
+      navigator.clipboard.writeText(promptText).then(() => {
+        const originalText = button.textContent;
+        button.textContent = 'Copied!';
+        setTimeout(() => {
+          button.textContent = originalText;
+        }, 1800);
+      }).catch(() => {
+        const textarea = document.createElement('textarea');
+        textarea.value = promptText;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+
+        const originalText = button.textContent;
+        button.textContent = 'Copied!';
+        setTimeout(() => {
+          button.textContent = originalText;
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
