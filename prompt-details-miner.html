@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Details Miner</title>
+  <link rel="icon" href="spm.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-start: #020617;
+      --bg-end: #0f172a;
+      --card: rgba(30, 41, 59, .48);
+      --border: rgba(255, 255, 255, .10);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22d3ee;
+      --accent-hover: #67e8f9;
+      --success: #10b981;
+      --danger: #fb7185;
+      --code-bg: rgba(0, 0, 0, .28);
+      --shadow: 0 18px 45px rgba(0, 0, 0, .28);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 48px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: linear-gradient(135deg, var(--bg-start), var(--bg-end)) fixed;
+      color: var(--text);
+      font-family: Inter, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container { width: min(920px, 100%); margin: 0 auto; }
+
+    header { text-align: center; margin: 0 0 38px; }
+    h1 {
+      margin: 0 0 7px;
+      color: #fff;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -.035em;
+    }
+    .sub-header {
+      margin: 0;
+      color: var(--accent);
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 600;
+    }
+
+    .workflow { display: flex; flex-direction: column; gap: 24px; }
+    .step-card {
+      min-width: 0;
+      padding: clamp(18px, 4vw, 30px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .step-label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 5px 12px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #082f39;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .045em;
+      text-transform: uppercase;
+    }
+    label {
+      display: block;
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-size: .92rem;
+      font-weight: 700;
+    }
+    .dynamic-input {
+      display: block;
+      width: 100%;
+      min-height: 190px;
+      padding: 16px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      background: var(--code-bg);
+      color: #fff;
+      font: 400 1rem/1.6 Inter, Arial, sans-serif;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .dynamic-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, .12);
+    }
+    .dynamic-input::placeholder { color: #718096; }
+
+    .prompt-content {
+      max-height: 540px;
+      overflow: auto;
+      margin: 0 0 18px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, .07);
+      border-radius: 12px;
+      background: var(--code-bg);
+      color: #dbe5f1;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font: 400 .9rem/1.65 "Source Code Pro", Consolas, monospace;
+      tab-size: 2;
+    }
+    .prompt-content::-webkit-scrollbar { width: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0, 0, 0, .18); }
+    .prompt-content::-webkit-scrollbar-thumb { background: #334155; border-radius: 8px; }
+
+    button {
+      border: 0;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s, transform .2s;
+    }
+    button:focus-visible {
+      outline: 3px solid rgba(34, 211, 238, .45);
+      outline-offset: 3px;
+    }
+    .reset-btn {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border: 1px solid var(--danger);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--danger);
+      font-size: .78rem;
+    }
+    .reset-btn:hover { background: var(--danger); color: #1f0a12; }
+    .copy-btn {
+      display: flex;
+      width: 100%;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      background: rgba(34, 211, 238, .09);
+      color: var(--accent);
+    }
+    .copy-btn:hover { background: var(--accent); color: #082f39; }
+    .copy-btn.copied {
+      border-color: var(--success);
+      background: var(--success);
+      color: #fff;
+    }
+
+    footer {
+      width: 100%;
+      margin-top: 58px;
+      padding: 26px 8px 12px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      font-size: .82rem;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 30px 12px 18px; }
+      header { margin-bottom: 28px; }
+      .step-card { border-radius: 16px; }
+      .prompt-content { padding: 15px; font-size: .84rem; }
+      .dynamic-input { min-height: 165px; font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Prompt Details Miner</h1>
+      <p class="sub-header">(create the prompt's delivery asset)</p>
+    </header>
+
+    <section class="workflow" aria-label="Prompt workflow">
+      <section class="step-card" aria-labelledby="input-heading">
+        <div class="step-header">
+          <span class="step-label" id="input-heading">Dynamic Input</span>
+          <button class="reset-btn" type="button" id="resetInput">Reset</button>
+        </div>
+        <label for="sourcePrompt">[Insert The Prompt]</label>
+        <textarea
+          id="sourcePrompt"
+          class="dynamic-input"
+          placeholder="Insert or paste the prompt here..."
+          spellcheck="false"
+        ></textarea>
+      </section>
+
+      <section class="step-card" aria-labelledby="prompt1-heading">
+        <div class="step-header">
+          <span class="step-label" id="prompt1-heading">Prompt #1</span>
+        </div>
+        <pre class="prompt-content" id="prompt1"></pre>
+        <button class="copy-btn" type="button" data-copy="prompt1">Copy Prompt #1</button>
+      </section>
+
+      <section class="step-card" aria-labelledby="prompt2-heading">
+        <div class="step-header">
+          <span class="step-label" id="prompt2-heading">Prompt #2</span>
+        </div>
+        <pre class="prompt-content" id="prompt2"></pre>
+        <button class="copy-btn" type="button" data-copy="prompt2">Copy Prompt #2</button>
+      </section>
+
+      <section class="step-card" aria-labelledby="prompt3-heading">
+        <div class="step-header">
+          <span class="step-label" id="prompt3-heading">Prompt #3</span>
+        </div>
+        <pre class="prompt-content" id="prompt3"></pre>
+        <button class="copy-btn" type="button" data-copy="prompt3">Copy Prompt #3</button>
+      </section>
+    </section>
+
+    <footer>
+      Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.
+    </footer>
+  </main>
+
+  <script>
+    const promptTemplates = {
+      prompt1: `Respond to the following prompt in Bengali (India).
+
+Follow all the instructions below strictly. These language and writing-style requirements apply to your entire response.
+
+ভাষার ধরন হবে কলকাতার রোজকার ঘরোয়া কথাবার্তা বা আড্ডার মতো সহজ, স্বাভাবিক ও আন্তরিক। মনে হবে, দুজনের মধ্যে বন্ধুত্বপূর্ণ আলোচনা চলছে, যেখানে একজন আরেকজনকে সহজভাবে বুঝিয়ে বলছে কী করা উচিত, কেন করা উচিত এবং কীভাবে করতে হবে। লেখার মধ্যে যেন সেই সহজবোধ্যতা, আন্তরিকতা ও স্বাভাবিক কথোপকথনের অনুভূতি থাকে।
+
+OTHER MANDATORY RULES:
+
+- ভাষা: শুধুমাত্র ভারতীয় বাংলা ব্যবহার করবেন। একান্ত প্রয়োজন না হলে কোনও ইংরেজি শব্দ ব্যবহার করবেন না। যেখানে স্বাভাবিক বাংলা শব্দ রয়েছে, সেখানে ইংরেজি শব্দের ব্যবহার এড়িয়ে চলবেন।
+- সম্বোধন: পাঠককে সবসময় "আপনি" বলে সম্বোধন করবেন। কখনও "তুমি" বা "তুই" ব্যবহার করবেন না।
+- কথার ধরন: আধুনিক কলকাতার রোজকার কথাবার্তার মতো সহজ, স্বাভাবিক ও আন্তরিক বাংলা ব্যবহার করবেন।
+- পাঠকের বয়স: ভাষা ও বোঝানোর ধরন ১৮ বছর বয়সী পাঠকের উপযোগী হবে। বিষয় যতই জটিল হোক, বোঝানোর ভাষা হবে সহজ ও পরিষ্কার।
+- লেখার ভঙ্গি: অযথা গম্ভীর, সাহিত্যনির্ভর, বইয়ের ভাষার মতো বা অতিরিক্ত আনুষ্ঠানিক বাংলা ব্যবহার করবেন না।
+- স্বাভাবিকতা: এমনভাবে লিখবেন যেন একজন পরিচিত মানুষ আরেকজনকে পাশে বসিয়ে সহজভাবে সবকিছু বুঝিয়ে দিচ্ছে।
+- আন্তরিকতা: ভাষা হবে বন্ধুত্বপূর্ণ, উষ্ণ, সহজবোধ্য ও স্বতঃস্ফূর্ত। তবে অযথা অতিরিক্ত ঘনিষ্ঠ বা কৃত্রিমভাবে বন্ধুত্বপূর্ণ হওয়া চলবে না।
+- আঞ্চলিক ব্যবহার: বাংলাদেশের বাংলা শব্দ, বানান ও কথার ধরন এড়িয়ে চলবেন। পশ্চিমবঙ্গের, বিশেষ করে কলকাতায় প্রচলিত স্বাভাবিক বাংলা ব্যবহার করবেন।
+- শিরোনাম ও উপশিরোনাম: মূল প্রম্পটে দেওয়া থাকুক বা আপনার উত্তরে নতুন করে তৈরি করা হোক, সমস্ত শিরোনাম, উপশিরোনাম এবং প্রতিটি বিভাগের নাম অবশ্যই উপরে উল্লেখ করা ভাষা ও লেখার ধরন মেনে স্বাভাবিক, সহজ ও আন্তরিক ভারতীয় বাংলায় লিখবেন। কোনও শিরোনাম বা উপশিরোনাম ইংরেজিতে রাখবেন না।
+
+PROMPT:
+
+Revew this prompt:
+
+[Insert The Prompt]`,
+      prompt2: `উন্নতিগুলো যোগ করে আপগ্রেডেড অ্যান্ড রেডি-টু-ইউজ প্রম্পটটা দাও - in English, in codebox, in markdown. without using symbols like "#", "*" etc.`,
+      prompt3: `Give this Prompt A Brand Name (in English).
+Also, a tagline.
+And a one/two liner(s) description.`
+    };
+
+    const sourceInput = document.getElementById("sourcePrompt");
+
+    function updatePrompts() {
+      const insertedPrompt = sourceInput.value.trim() || "[Insert The Prompt]";
+      document.getElementById("prompt1").textContent =
+        promptTemplates.prompt1.replace("[Insert The Prompt]", insertedPrompt);
+
+      document.getElementById("prompt2").textContent = promptTemplates.prompt2;
+      document.getElementById("prompt3").textContent = promptTemplates.prompt3;
+    }
+
+    function resetInput() {
+      sourceInput.value = "";
+      updatePrompts();
+      sourceInput.focus();
+    }
+
+    async function copyPrompt(promptId, button) {
+      const promptText = document.getElementById(promptId).textContent;
+      const originalText = button.textContent;
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(promptText);
+        } else {
+          const temporary = document.createElement("textarea");
+          temporary.value = promptText;
+          temporary.style.position = "fixed";
+          temporary.style.opacity = "0";
+          document.body.appendChild(temporary);
+          temporary.select();
+          document.execCommand("copy");
+          temporary.remove();
+        }
+
+        button.textContent = "Copied to Clipboard!";
+        button.classList.add("copied");
+        window.setTimeout(() => {
+          button.textContent = originalText;
+          button.classList.remove("copied");
+        }, 1800);
+      } catch (error) {
+        button.textContent = "Copy failed — select and copy manually";
+        window.setTimeout(() => {
+          button.textContent = originalText;
+        }, 2200);
+      }
+    }
+
+    sourceInput.addEventListener("input", updatePrompts);
+    document.getElementById("resetInput").addEventListener("click", resetInput);
+
+    document.querySelectorAll("[data-copy]").forEach(button => {
+      button.addEventListener("click", () => copyPrompt(button.dataset.copy, button));
+    });
+
+    updatePrompts();
+  </script>
+</body>
+</html>
